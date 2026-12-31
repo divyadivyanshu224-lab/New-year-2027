@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg,#10052e,#48145d,#16072f);
+  overflow-x: hidden;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  padding: 25px 14px;
+}
+
+.hero {
+  padding: 30px 5px;
+}
+
+.emoji {
+  font-size: 42px;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+  to { transform: translateY(-12px); }
+}
+
+h1 {
+  font-size: clamp(36px,9vw,58px);
+  color: #ffdc79;
+  text-shadow: 0 0 20px orange;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px orange; }
+  to { text-shadow: 0 0 30px gold; }
+}
+
+h2 {
+  color: #ffdc83;
+}
+
+.card {
+  max-width: 450px;
+  margin: 22px auto;
+  padding: 23px 15px;
+  border: 1px solid #ffdb7b;
+  border-radius: 22px;
+  background: rgba(255,255,255,.09);
+  box-shadow: 0 0 20px #ffc85030;
+}
+
+p {
+  line-height: 1.7;
+}
+
+input {
+  width: 95%;
+  padding: 14px;
+  margin: 12px 0;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+button, .share-btn {
+  display: inline-block;
+  padding: 13px 19px;
+  margin: 7px;
+  border: none;
+  border-radius: 25px;
+  background: #ffd76a;
+  color: #351044;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button:active, .share-btn:active {
+  transform: scale(.95);
+}
+
+.whatsapp {
+  background: #25D366;
+  color: white;
+}
+
+#joke, #message {
+  color: #ffe8a6;
+  font-size: 18px;
+  min-height: 45px;
+}
+
+#shareStatus {
+  font-size: 14px;
+  color: #ffe8a6;
+}
+
+footer {
+  padding: 25px 10px;
+  color: #ffe4a0;
+}
+
+.small {
+  font-size: 13px;
+  color: #ddd;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="sky"></canvas>
+
+<main>
+
+<!-- Welcome section -->
+
+<section class="hero">
+
+<div class="emoji">🥳🎉🎆</div>
+
+<h1>HAPPY NEW YEAR<br>2027</h1>
+
+<h2>Smile More, Worry Less! ❤️</h2>
+
+<p>
+Naya Saal, Nayi Masti! 😂<br>
+Goodbye old problems...<br>
+Hello beautiful memories!
+</p>
+
+</section>
+
+<!-- Beautiful wishes -->
+
+<section class="card">
+
+<h2>💖 A Special Wish For You</h2>
+
+<p>
+May your days be filled with happiness,<br>
+your heart with love,<br>
+and your life with endless success.
+</p>
+
+<p>
+Har subah ek nayi umeed ho,<br>
+har shaam ek pyari muskaan ho! 🥰
+</p>
+
+</section>
+
+<!-- Funny surprise -->
+
+<section class="card">
+
+<h2>😂 Funny Surprise</h2>
+
+<p>Click karo aur hasi ka dose lo!</p>
+
+<button onclick="funny()">
+Surprise Me 🎁
+</button>
+
+<p id="joke">
+Your surprise is waiting! 😜
+</p>
+
+</section>
+
+<!-- Personal wishes -->
+
+<section class="card">
+
+<h2>💌 Personal Wishes</h2>
+
+<p>Apna naam enter karo:</p>
+
+<input
+id="name"
+type="text"
+placeholder="Enter your name"
+maxlength="40"
+>
+
+<button onclick="personal()">
+Generate Wish ❤️
+</button>
+
+<p id="message"></p>
+
+</section>
+
+<!-- Family wishes -->
+
+<section class="card">
+
+<h2>👨‍👩‍👧‍👦 Family Special</h2>
+
+<p>
+Ghar mein pyaar bana rahe,<br>
+rishton mein mithaas bani rahe,<br>
+aur sabke chehre par muskaan rahe! ❤️
+</p>
+
+</section>
+
+<!-- Friends wishes -->
+
+<section class="card">
+
+<h2>😎 Friends Special</h2>
+
+<p>
+Naye saal mein naye adventures aayein,<br>
+gossip unlimited aur problems minimum rahein! 😂
+</p>
+
+</section>
+
+<!-- Fireworks -->
+
+<section class="card">
+
+<h2>🎆 Fireworks Show</h2>
+
+<p>Let's celebrate together!</p>
+
+<button onclick="burst()">
+Launch Fireworks 🎇
+</button>
+
+</section>
+
+<!-- Sharing -->
+
+<section class="card">
+
+<h2>💚 Share Happiness</h2>
+
+<p>
+Apne family aur friends ko wishes bhejo!
+</p>
+
+<button onclick="copyWish()">
+📋 Copy Wishes
+</button>
+
+<a
+id="whatsappLink"
+class="share-btn whatsapp"
+href="https://wa.me/?text=Happy%20New%20Year%202027"
+target="_blank"
+rel="noopener"
+onclick="prepareShare()"
+>
+💚 WhatsApp Share
+</a>
+
+<p id="shareStatus"></p>
+
+</section>
+
+<footer>
+
+<h2>Made with ❤️</h2>
+
+<p>
+Wishing you and your family<br>
+a joyful and wonderful 2027!
+</p>
+
+<h2>Stay Happy! Keep Smiling! 🥰</h2>
+
+<p class="small">
+New Year • New Dreams • New Beginnings
+</p>
+
+</footer>
+
+</main>
+
+<script>
+
+// Funny messages
+
+const jokes = [
+"2027 mein aapki kismat itni chamke ki Google bhi tips maange! 😂",
+"Bhagwan kare aapka bank balance aur happiness unlimited rahein! 💰❤️",
+"Tension ko uninstall aur happiness ko update kar do! 🤣",
+"Aapki life mein khushiyan full speed aur problems airplane mode par rahein! 😂",
+"2027 mein relatives bhi aapse motivation lene aayein! 😎",
+"Khush raho, haste raho aur free ki advice se bachkar raho! 🤭",
+"Is saal aapke sapne poore hon aur alarm se pehle neend khul jaye! 😂",
+"2027 mein har din Sunday jaisa aur har month salary day jaisa ho! 🥳",
+"Life mein pyaar unlimited aur tension limited rahe! ❤️",
+"New Year, same me... bas thoda zyada awesome! 😎"
+];
+
+function funny() {
+  const random = Math.floor(Math.random() * jokes.length);
+
+  document.getElementById("joke").textContent =
+    jokes[random];
+}
+
+// Personal wishes
+
+function personal() {
+
+  const name = document.getElementById("name").value.trim();
+
+  if (!name) {
+    alert("Pehle apna naam likho! 😊");
+    return;
+  }
+
+  document.getElementById("message").textContent =
+    "Dear " + name +
+    " ❤️ May 2027 bring you endless happiness, beautiful memories, good health and great success! Aur haan... tension ko thoda vacation par bhej dena! 😂🎆";
+}
+
+// Common wish message
+
+function getWish() {
+
+  const name = document.getElementById("name").value.trim();
+
+  if (name) {
+    return "Dear " + name +
+      " ❤️ Happy New Year 2027! May your life be full of happiness, love, laughter and success! 🎆😂";
+  }
+
+  return "🎆 HAPPY NEW YEAR 2027! ❤️\n\n" +
+    "Smile More, Worry Less! 😂\n\n" +
+    "May this New Year bring happiness, love, good health and success to you and your family. 🥰\n\n" +
+    "Khush raho, haste raho! ❤️";
+}
+
+// Copy wishes
+
+async function copyWish() {
+
+  const text = getWish();
+
+  try {
+
+    await navigator.clipboard.writeText(text);
+
+    document.getElementById("shareStatus").textContent =
+      "Wishes copied successfully! ❤️";
+
+  } catch (error) {
+
+    const box = document.createElement("textarea");
+
+    box.value = text;
+    document.body.appendChild(box);
+    box.select();
+
+    try {
+      document.execCommand("copy");
+
+      document.getElementById("shareStatus").textContent =
+        "Wishes copied! ❤️";
+
+    } catch (e) {
+
+      alert("Please copy this message:\n" + text);
+
+    }
+
+    box.remove();
+  }
+}
+
+// WhatsApp share
+
+function prepareShare() {
+
+  const text = getWish();
+
+  const url = "https://wa.me/?text=" +
+    encodeURIComponent(text);
+
+  document.getElementById("whatsappLink").href = url;
+
+}
+
+// Fireworks animation
+
+const canvas = document.getElementById("sky");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize() {
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+}
+
+resize();
+
+window.addEventListener("resize", resize);
+
+function burst() {
+
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height * 0.65;
+
+  for (let i = 0; i < 60; i++) {
+
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 4 + 1;
+
+    particles.push({
+
+      x: x,
+      y: y,
+
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+
+      life: 75,
+
+      color: `hsl(${Math.random()*360},100%,65%)`
+
+    });
+
+  }
+
+}
+
+function animate() {
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach(p => {
+
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.025;
+
+    p.life--;
+
+    ctx.globalAlpha = Math.max(0, p.life / 75);
+
+    ctx.fillStyle = p.color;
+
+    ctx.beginPath();
+
+    ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+
+    ctx.fill();
+
+  });
+
+  particles = particles.filter(p => p.life > 0);
+
+  ctx.globalAlpha = 1;
+
+  requestAnimationFrame(animate);
+
+}
+
+animate();
+
+// Automatic fireworks
+
+burst();
+
+setInterval(burst, 1800);
+
+</script>
+
+</body>
+</html>
